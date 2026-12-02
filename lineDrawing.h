@@ -19,16 +19,17 @@ struct Vertex {
 class Line {
     private:
         //Stores line's endpoints and its color
-        Vertex a;
-        Vertex b;
+        int x1;
+        int y1;
+        int x2;
+        int y2;
         TGAColor color;
     public:
-        int getPointA();
-        int getPointB();
+        //Returns color of line
         TGAColor getLineColor();
     
         //Draws straight lines between point A and B using Bresenham's line algorithm
-        Line(Vertex a, Vertex b, TGAColor color);
+        Line(int x1, int y1, int x2, int y2, TGAColor color, TGAImage& image);
 };
 
 
