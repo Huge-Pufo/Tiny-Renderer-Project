@@ -1,6 +1,7 @@
 //The initial code is provided on the website https://haqr.eu/tinyrenderer/
 
 #include "tgaimage.h"
+using namespace std;
 
 //Creating default colors
 constexpr TGAColor white   = {255, 255, 255, 255};
@@ -15,6 +16,10 @@ int main(int argc, char** argv) {
     constexpr int width  = 64;
     constexpr int height = 64;
     TGAImage framebuffer(width, height, TGAImage::RGB);
+
+    
+
+    framebuffer.write_tga_file("framebuffer.tga");
     
     return 0;
 }

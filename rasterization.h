@@ -6,7 +6,6 @@ class Triangle {
         Line side1;
         Line side2;
         Line side3;
-        int faceID;
     public:
         //Takes 3 connected line objects and merge them into 1 triangle (wireframe) object
         //Also fills up the inside of the triangle with a face (polygon)

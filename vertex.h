@@ -2,10 +2,9 @@
 //Keeps each vertex as an object
 class Vertex {
     //Stores the vertex coordinate in the 3d world
-    int worldXcoordinate;
-    int worldYcoordinate;
-    int worldZcoordinate;
+    int x;
+    int y;
 
-    //Creates a vertex object with (x,y,z) coordinates
-    Vertex(int x, int y, int z);
+    //Creates a vertex object with (x,y) coordinates
+    Vertex(int x, int y);
 };
