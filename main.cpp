@@ -1,9 +1,13 @@
 //The initial code is provided on the website https://haqr.eu/tinyrenderer/
+#define STB_IMAGE_WRITE_IMPLEMENTATION
+#include "stb_image_write.h"
+#include <vector>
 #include "lineDrawing.h"
 #include "tgaimage.h"
 using namespace std;
 
-//Creating default colors
+
+//Creating default BGRA colors
 constexpr TGAColor white   = {255, 255, 255, 255};
 constexpr TGAColor green   = {  0, 255,   0, 255};
 constexpr TGAColor red     = {  0,   0, 255, 255};
@@ -15,9 +19,27 @@ int main(int argc, char** argv) {
     //Creating empty 64x64 image
     constexpr int width  = 64;
     constexpr int height = 64;
-    TGAImage framebuffer(width, height, TGAImage::RGB);
+    TGAImage render(width, height, TGAImage::RGB);
 
-    framebuffer.write_tga_file("framebuffer.tga");
+    std::vector<unsigned char> pixels(width * height * 3);
+
+    //Converts TGAImage pixels into rgb format for stb_image_write
+    for (int y = 0; y < height; y++) {
+        for (int x = 0; x < width; x++) {
+
+            TGAColor color = render.get(x, y);
+
+            int index = (y * width + x) * 3;
+
+            pixels[index] = color.bgra[2];
+            pixels[index + 1] = color.bgra[1];
+            pixels[index + 2] = color.bgra[0];
+        }
+    }
+
+    //Writes the png file using stb_image_write
+    stbi_write_png("render.png", width, height, 3,
+               pixels.data(), width * 3);
     
     return 0;
 }
