@@ -10,7 +10,7 @@
 
 using namespace std;
 
-std::vector<std::array<vec3, 3>> faces;
+std::vector<std::array<int, 3>> faces;
 std::vector<vec3> points;
 
 void drawTriangle(int x1, int y1, int x2, int y2, int x3, int y3, TGAColor color, TGAImage& image) {
@@ -24,6 +24,7 @@ void loadModel(const std::string& filename) {
 
     if (!in.is_open()) {
         cout << "Could not open " << filename << "\n";
+        return;
     }
 
     string line;
@@ -40,15 +41,22 @@ void loadModel(const std::string& filename) {
             points.push_back(point);
 
         } else if (info == "f") {
-
+            std::array<int, 3> corners;
+            for (int i = 0; i < 3; i++) {
+                stream >> info;
+                int pos = stoi(info) - 1;
+                corners[i] = pos;
+            }
+            faces.push_back(corners);
         }
     }
+
     cout << points.size() << " points\n";
 }
 
-std::tuple<int, int> project(vec3 v, int width, int height) {
-        return { (v.x + 1.) * width / 2,
-             (v.y + 1.) * height / 2 };
+vec2 project(vec3 v, int width, int height) {
+    return { static_cast<int>((v.x + 1.) * width / 2),
+            static_cast<int>((v.y + 1.) * height / 2) };
 }
 
 
@@ -71,7 +79,6 @@ void line(int x1, int y1, int x2, int y2, TGAColor color, TGAImage& image) {
         swap(x1, x2);
         swap(y1, y2);
     }
-    //TO IMPLEMENT: IF DX == 0, THEN SLOPE IS INFINITE, AND WE NEED TO DRAW A VERTICAL LINE.
 
     //Recalculates horizontal distance between point A and point B
     dx = abs(x2 - x1);

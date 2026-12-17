@@ -1,10 +1,20 @@
 #include "tgaimage.h"
+#include <vector>
+#include <array>
+#include <string>
 #include <tuple>
 #pragma once
+
+extern std::vector<std::array<int, 3>> faces;
+extern std::vector<vec3> points;
 
 //3d coordinate
 struct vec3 {
     double x, y, z;
+};
+
+struct vec2 {
+    int x, y;
 };
 
 //Takes 3 connected line objects and merge them into 1 triangle (wireframe) object
@@ -17,5 +27,6 @@ void line(int x1, int y1, int x2, int y2, TGAColor color, TGAImage& image);
 //Reads .obj files and stores 3d coordinates
 void loadModel(const std::string& filename);
 
-std::tuple<int, int> project(vec3 v);
+//Takes vec3 point and translates them into 2d coordinate
+vec2 project(vec3 v, int width, int height);
 
