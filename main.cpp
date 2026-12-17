@@ -38,7 +38,7 @@ int main(int argc, char** argv) {
     for (int y = 0; y < height; y++) {
         for (int x = 0; x < width; x++) {
 
-            TGAColor color = render.get(x, y);
+            TGAColor color = render.get(x, height - 1 - y);
 
             int index = (y * width + x) * 3;
 

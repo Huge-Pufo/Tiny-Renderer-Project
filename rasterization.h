@@ -5,13 +5,13 @@
 #include <tuple>
 #pragma once
 
-extern std::vector<std::array<int, 3>> faces;
-extern std::vector<vec3> points;
-
 //3d coordinate
 struct vec3 {
     double x, y, z;
 };
+
+extern std::vector<std::array<int, 3>> faces;
+extern std::vector<vec3> points;
 
 struct vec2 {
     int x, y;
