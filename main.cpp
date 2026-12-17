@@ -2,6 +2,7 @@
 #define STB_IMAGE_WRITE_IMPLEMENTATION
 #include "stb_image_write.h"
 #include <vector>
+#include "rasterization.h"
 #include "lineDrawing.h"
 #include "tgaimage.h"
 using namespace std;
@@ -16,13 +17,13 @@ constexpr TGAColor yellow  = {  0, 200, 255, 255};
 
 int main(int argc, char** argv) {
 
-    //Creating empty 64x64 image
-    constexpr int width  = 64;
-    constexpr int height = 64;
+    constexpr int width  = 1024;
+    constexpr int height = 1024;
     TGAImage render(width, height, TGAImage::RGB);
 
-    std::vector<unsigned char> pixels(width * height * 3);
+    loadModel("body.obj");
 
+    std::vector<unsigned char> pixels(width * height * 3);
     //Converts TGAImage pixels into rgb format for stb_image_write
     for (int y = 0; y < height; y++) {
         for (int x = 0; x < width; x++) {

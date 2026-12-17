@@ -6,12 +6,13 @@ struct Vertex {
     //Stores the vertex coordinate in the 3d world
     int x;
     int y;
+    int z;
 
     //Creates a vertex object with (0,0) coordinates
     Vertex();
     
     //Creates a vertex object with (x,y) coordinates
-    Vertex(int x, int y);
+    Vertex(int x, int y, int z);
 };
 
 //This will be used to sktech the wireframe of a 3D model
