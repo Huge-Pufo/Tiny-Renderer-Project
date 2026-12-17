@@ -3,10 +3,9 @@
 #include "stb_image_write.h"
 #include <vector>
 #include "rasterization.h"
-#include "lineDrawing.h"
 #include "tgaimage.h"
-using namespace std;
 
+using namespace std;
 
 //Creating default BGRA colors
 constexpr TGAColor white   = {255, 255, 255, 255};
@@ -20,6 +19,10 @@ int main(int argc, char** argv) {
     constexpr int width  = 1024;
     constexpr int height = 1024;
     TGAImage render(width, height, TGAImage::RGB);
+
+    line(241, 30, 67, 800, blue, render);
+    line (241, 30, 824, 531, blue, render);
+    line (824, 531, 67, 800, blue, render);
 
     loadModel("body.obj");
 
