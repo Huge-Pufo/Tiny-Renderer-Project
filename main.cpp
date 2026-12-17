@@ -20,24 +20,17 @@ int main(int argc, char** argv) {
     constexpr int height = 1024;
     TGAImage render(width, height, TGAImage::RGB);
 
-    loadModel("body.obj");
-
-    for (std::array<int, 3> face : faces) {
-        vec2 cornerOne = project(points[face[0]], width, height);
-        vec2 cornerTwo = project(points[face[1]], width, height);
-        vec2 cornerThree = project(points[face[2]], width, height);
-
-        line(cornerOne.x, cornerOne.y, cornerTwo.x, cornerTwo.y, blue, render);
-        line(cornerTwo.x, cornerTwo.y, cornerThree.x, cornerThree.y, blue, render);
-        line(cornerThree.x, cornerThree.y, cornerOne.x, cornerOne.y, blue, render);
-
-    }
+    Model body = loadModel("body.obj");
+    Model head = loadModel("head.obj");
+    drawModelWireFrame(body, width, height, blue, render);
+    drawModelWireFrame(head, width, height, blue, render);
 
     std::vector<unsigned char> pixels(width * height * 3);
     //Converts TGAImage pixels into rgb format for stb_image_write
     for (int y = 0; y < height; y++) {
         for (int x = 0; x < width; x++) {
-
+            
+            //Flips the original image upside down
             TGAColor color = render.get(x, height - 1 - y);
 
             int index = (y * width + x) * 3;

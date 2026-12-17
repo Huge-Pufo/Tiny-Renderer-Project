@@ -10,21 +10,15 @@
 
 using namespace std;
 
-std::vector<std::array<int, 3>> faces;
-std::vector<vec3> points;
-
-void drawTriangle(int x1, int y1, int x2, int y2, int x3, int y3, TGAColor color, TGAImage& image) {
-
-}
-
 //Takes .obj file name
-void loadModel(const std::string& filename) {
+Model loadModel(const string& filename) {
 
     std::ifstream in(filename);
+    Model model;
 
     if (!in.is_open()) {
         cout << "Could not open " << filename << "\n";
-        return;
+        return model;
     }
 
     string line;
@@ -38,7 +32,7 @@ void loadModel(const std::string& filename) {
             stream >> point.x;
             stream >> point.y;
             stream >> point.z;
-            points.push_back(point);
+            (model.points).push_back(point);
 
         } else if (info == "f") {
             std::array<int, 3> corners;
@@ -47,18 +41,16 @@ void loadModel(const std::string& filename) {
                 int pos = stoi(info) - 1;
                 corners[i] = pos;
             }
-            faces.push_back(corners);
+            (model.faces).push_back(corners);
         }
     }
-
-    cout << points.size() << " points\n";
+    return model;
 }
 
 vec2 project(vec3 v, int width, int height) {
     return { static_cast<int>((v.x + 1.) * width / 2),
             static_cast<int>((v.y + 1.) * height / 2) };
 }
-
 
 void line(int x1, int y1, int x2, int y2, TGAColor color, TGAImage& image) {
     
@@ -125,4 +117,19 @@ void line(int x1, int y1, int x2, int y2, TGAColor color, TGAImage& image) {
         }
     }
 
+}
+
+//Pass the model and it will draw its wireframe
+//Also pass in the width and height of your image
+void drawModelWireFrame(const Model& model, int width, int height, TGAColor color, TGAImage& render) {
+
+        for (const auto& face : model.faces) {
+        vec2 cornerOne = project(model.points[face[0]], width, height);
+        vec2 cornerTwo = project(model.points[face[1]], width, height);
+        vec2 cornerThree = project(model.points[face[2]], width, height);
+
+        line(cornerOne.x, cornerOne.y, cornerTwo.x, cornerTwo.y, color, render);
+        line(cornerTwo.x, cornerTwo.y, cornerThree.x, cornerThree.y, color, render);
+        line(cornerThree.x, cornerThree.y, cornerOne.x, cornerOne.y, color, render);
+    }
 }
